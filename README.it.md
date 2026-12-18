@@ -44,6 +44,12 @@ P-layer riproduce la musica che hai già sul telefono. Non ha account, pubblicit
 - Copertina e comandi, nel colore dell'album.
 - ▶ funziona anche ad app chiusa.
 
+**Isola attorno alla fotocamera**
+- Una pillola nera attorno alla fotocamera, sopra tutte le app: copertina con l'anello di avanzamento a sinistra, barre che ballano a destra.
+- A ogni nuovo brano si allarga un attimo con titolo e artista.
+- Toccala per la card con barra del tempo e ⏮ ⏯ ⏭; scorri in su per nasconderla fino al brano successivo.
+- Si attiva in Impostazioni → Isola attorno alla fotocamera (apre Accessibilità). Non legge lo schermo.
+
 **Lingue**
 - Italiano e inglese. Da Android 13 puoi scegliere la lingua di P-layer separatamente da quella del telefono: Impostazioni → App → P-layer → Lingua.
 

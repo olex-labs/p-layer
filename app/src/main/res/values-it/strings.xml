@@ -173,4 +173,10 @@
     <string name="eq_night">Notte</string>
     <string name="settings_replaygain">Volume uniforme</string>
     <string name="settings_replaygain_hint">Usa i tag ReplayGain dei file per suonare i brani allo stesso volume</string>
+    <string name="island_label">Isola P-layer</string>
+    <string name="island_description">Mostra il brano in riproduzione in una pillola nera attorno alla fotocamera, sopra tutte le app, con play/pausa e salto. Non legge lo schermo: mostra solo cosa sta suonando P-layer.</string>
+    <string name="island_now_playing">In riproduzione</string>
+    <string name="settings_island">Isola attorno alla fotocamera</string>
+    <string name="settings_island_on">Attiva: il brano in riproduzione compare attorno alla fotocamera</string>
+    <string name="settings_island_off">Attiva “Isola P-layer” in Accessibilità</string>
 </resources>

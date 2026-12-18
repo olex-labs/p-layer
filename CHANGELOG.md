@@ -3,6 +3,11 @@
 All notable changes to P-layer are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.12.0] - 2026-12-18
+
+### Added
+- Island around the front camera, inspired by AI Locale: a black pill above every app with the cover, a progress ring and dancing level bars. It opens briefly on each new song, opens into a card with the time bar and previous / play-pause / next when tapped, and hides until the next song when swiped up. It is an accessibility service that only draws P-layer's own state and never reads the screen; turn it on from Settings.
+
 ## [1.11.0] - 2026-11-10
 
 ### Added

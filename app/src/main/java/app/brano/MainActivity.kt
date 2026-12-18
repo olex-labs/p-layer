@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.AndroidUiDispatcher
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.brano.island.IslandBus
 import app.brano.ui.AppViewModel
 import app.brano.ui.navigation.BranoRoot
 import app.brano.ui.theme.BranoTheme
@@ -41,6 +42,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        IslandBus.setAppVisible(true)
         // Bind the playback service (ExoPlayer + MediaSession setup on the main thread) only after
         // the first frame, so it does not delay it; the mini-player appears a frame later.
         lifecycleScope.launch(AndroidUiDispatcher.Main) {
@@ -50,6 +52,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
+        IslandBus.setAppVisible(false)
         viewModel.disconnect()
         super.onStop()
     }

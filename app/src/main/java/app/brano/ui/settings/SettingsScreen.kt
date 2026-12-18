@@ -2,6 +2,9 @@ package app.brano.ui.settings
 
 import androidx.annotation.StringRes
 import android.os.Environment
+import android.provider.Settings
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import app.brano.island.IslandService
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.ListItemDefaults
 import app.brano.data.library.treeDocIdToPath
@@ -127,6 +130,24 @@ fun SettingsScreen(viewModel: SettingsViewModel = hiltViewModel()) {
                 headlineContent = { Text(stringResource(R.string.settings_spin_disc)) },
                 supportingContent = { Text(stringResource(R.string.settings_spin_disc_hint)) },
                 trailingContent = { Switch(checked = settings.spinDisc, onCheckedChange = viewModel::setSpinDisc) },
+            )
+            // The island is an accessibility service: Android only lets the user switch it on there.
+            var islandOn by remember { mutableStateOf(IslandService.running) }
+            LifecycleResumeEffect(Unit) {
+                islandOn = IslandService.running
+                onPauseOrDispose { }
+            }
+            ListItem(
+                modifier = Modifier.clickable {
+                    runCatching {
+                        context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    }
+                },
+                headlineContent = { Text(stringResource(R.string.settings_island)) },
+                supportingContent = {
+                    Text(stringResource(if (islandOn) R.string.settings_island_on else R.string.settings_island_off))
+                },
+                trailingContent = { Switch(checked = islandOn, onCheckedChange = null) },
             )
             ListItem(
                 headlineContent = { Text(stringResource(R.string.settings_online_lyrics)) },

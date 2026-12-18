@@ -21,8 +21,8 @@ android {
         applicationId = "io.github.olexlabs.player"
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "1.11.0"
+        versionCode = 12
+        versionName = "1.12.0"
         testInstrumentationRunner = "app.brano.HiltTestRunner"
     }
 
