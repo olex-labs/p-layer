@@ -3,6 +3,7 @@ package app.brano.playback
 import android.app.PendingIntent
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.util.Log
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -10,6 +11,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
+import androidx.media3.common.util.Util
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.ShuffleOrder
 import androidx.media3.session.MediaSession
@@ -25,6 +27,9 @@ import app.brano.data.settings.QueueStateStore
 import app.brano.data.settings.onlyExisting
 import app.brano.data.settings.restore
 import app.brano.di.ApplicationScope
+import app.brano.island.IslandBus
+import app.brano.island.IslandCommand
+import app.brano.island.IslandState
 import app.brano.ui.theme.ArtworkSeedLoader
 import app.brano.widget.WidgetState
 import app.brano.widget.WidgetUpdater
@@ -146,6 +151,13 @@ class PlaybackService : MediaSessionService() {
         playCountTracker = PlayCountTracker(::recordPlay)
         widget = WidgetUpdater.create(this, scope, seeds)
         WidgetUpdater.liveRefresh = { pushWidget(force = true) }
+        IslandBus.commands = { c ->
+            when (c) {
+                IslandCommand.PLAY_PAUSE -> Util.handlePlayPauseButtonAction(session.player)
+                IslandCommand.NEXT -> session.player.seekToNext()
+                IslandCommand.PREVIOUS -> session.player.seekToPrevious()
+            }
+        }
         player.addListener(playerListener)
         eq.attach(player.audioSessionId)
         scope.launch {
@@ -186,6 +198,8 @@ class PlaybackService : MediaSessionService() {
     override fun onDestroy() {
         eq.release()
         WidgetUpdater.liveRefresh = null
+        IslandBus.commands = null
+        IslandBus.publish(null)
         saveState()
         player.removeListener(playerListener)
         session.release()
@@ -198,6 +212,30 @@ class PlaybackService : MediaSessionService() {
         val track = player.currentMediaItem?.let(MediaItemMapper::toTrackOrNull)
         val state = WidgetState.of(track, player.isPlaying)
         if (force) widget.refresh(state) else widget.update(state)
+        pushIsland()
+    }
+
+    /** The island around the camera (see IslandService): track, play state and position. */
+    private fun pushIsland() {
+        val item = player.currentMediaItem
+        val track = item?.let(MediaItemMapper::toTrackOrNull)
+        if (item == null || track == null) {
+            IslandBus.publish(null)
+            return
+        }
+        val duration = player.duration.takeIf { it != C.TIME_UNSET && it > 0 } ?: track.durationMs
+        IslandBus.publish(
+            IslandState(
+                trackId = MediaItemMapper.idOf(item),
+                title = track.title,
+                artist = track.artist.orEmpty(),
+                albumId = track.albumId,
+                isPlaying = player.isPlaying,
+                positionMs = player.currentPosition,
+                durationMs = duration,
+                atMs = SystemClock.elapsedRealtime(),
+            ),
+        )
     }
 
     /**
@@ -302,6 +340,12 @@ class PlaybackService : MediaSessionService() {
             mediaItem?.let { playCountTracker.onTrackStarted(MediaItemMapper.idOf(it)) }
             pushWidget()
         }
+
+        override fun onPositionDiscontinuity(
+            oldPosition: Player.PositionInfo,
+            newPosition: Player.PositionInfo,
+            reason: Int,
+        ) = pushIsland()
 
         override fun onPlaybackStateChanged(playbackState: Int) {
             if (playbackState == Player.STATE_ENDED) sleepTimer.onTrackEnded()

@@ -176,4 +176,10 @@
     <string name="eq_night">Night</string>
     <string name="settings_replaygain">Volume normalisation</string>
     <string name="settings_replaygain_hint">Uses the files\' ReplayGain tags to play songs at the same loudness</string>
+    <string name="island_label">P-layer island</string>
+    <string name="island_description">Shows the song playing in a black pill around the front camera, above every app, with play/pause and skip. It never reads the screen: it only shows what P-layer is playing.</string>
+    <string name="island_now_playing">Now playing</string>
+    <string name="settings_island">Island around the camera</string>
+    <string name="settings_island_on">On: the song playing appears around the camera</string>
+    <string name="settings_island_off">Turn on “P-layer island” in Accessibility</string>
 </resources>

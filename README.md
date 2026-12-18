@@ -56,6 +56,12 @@ P-layer plays the music already on your phone. It has no account, no ads and no 
 - A 4×1 bar with the cover, title and previous / play-pause / next buttons, in the album's colour.
 - ▶ works even when the app is closed: it resumes your last queue where you left off.
 
+**Island around the camera**
+- A black pill around the front camera, above every app: the cover with a progress ring on the left, dancing level bars on the right.
+- Each new song opens it for a moment with the title and artist.
+- Tap it for a card with the time bar and ⏮ ⏯ ⏭; swipe it up to hide it until the next song.
+- Turn it on in Settings → Island around the camera (opens Accessibility). It never reads the screen.
+
 **Languages**
 - English and Italian. On Android 13+ you can pick P-layer's language separately from the phone's: Settings → Apps → P-layer → Language.
 
